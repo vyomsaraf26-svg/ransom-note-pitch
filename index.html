@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f4ec" />
+  <meta name="description" content="The same 15 words. 45 seconds. One gloriously terrible pitch. Play Ransom Note Pitch with friends." />
+  <title>Ransom Note Pitch — Make a scene.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ransom Note Pitch home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>RANSOM<br>NOTE PITCH</span>
+      </a>
+      <div class="top-actions">
+        <span class="room-pill"><span class="live-dot"></span><span id="room-label">SOLO ROUND</span></span>
+        <button class="icon-button" id="help-button" aria-label="How to play" title="How to play">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="lobby" class="lobby">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span>THE WORLD'S WORST PITCH ROOM</div>
+          <h1>Make a scene.<br><span>With stolen words.</span></h1>
+          <p class="hero-description">Everyone gets the same 15 words.<br>You get 45 seconds to make them say something.</p>
+          <div class="entry-card">
+            <label for="player-name">YOUR ALIAS</label>
+            <input id="player-name" maxlength="18" placeholder="e.g. Director Pickles" autocomplete="nickname" />
+            <div class="entry-actions">
+              <button class="button-primary" id="create-room"><span>Start a room</span><span class="button-arrow">↗</span></button>
+              <div class="join-wrap"><input id="room-code-input" maxlength="6" placeholder="ROOM CODE" aria-label="Room code"/><button class="button-secondary" id="join-room">Join room <span>→</span></button></div>
+            </div>
+            <div class="entry-note"><span>✳</span> No account. No talent required.</div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="A playful ransom-note collage with paper scraps">
+          <div class="paper paper-back"></div>
+          <div class="paper paper-front">
+            <span class="cutout c1">THE</span><span class="cutout c2">MOON</span>
+            <span class="cutout c3">OWES</span><span class="cutout c4">ME</span>
+            <span class="cutout c5">A</span><span class="cutout c6">TACO</span>
+            <span class="paper-stamp">A FILM<br>BY YOU</span>
+          </div>
+          <span class="scribble s1">(somehow)</span><span class="scribble s2">✳</span>
+          <span class="art-caption">YOUR NEXT<br>AWARD-WINNING<br>DISASTER ↘</span>
+          <div class="tiny-star">✳</div>
+        </div>
+      </section>
+
+      <section id="game" class="game hidden">
+        <div id="waiting-room" class="waiting-room hidden"><div><span class="section-kicker">ROOM IS OPEN</span><strong>Call in the writers’ room.</strong><span>Friends can join with the code below. The host starts the clock when everyone’s ready.</span></div><button class="button-primary" id="start-round" onclick="document.dispatchEvent(new Event('start-round'))"><span>Start 45 seconds</span><span class="button-arrow">↗</span></button></div>
+        <div class="game-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span><span id="phase-label">ROUND 01 · WRITE</span></div><h2 id="game-title">The floor is yours.</h2><p id="game-subtitle">Build an excuse, apology, or movie pitch. Make us believe it.</p></div>
+          <div class="timer-card" id="timer-card"><span class="timer-label">TIME LEFT</span><strong id="timer">45</strong><span class="timer-unit">SEC</span><div class="timer-track"><i id="timer-progress"></i></div></div>
+        </div>
+        <div class="round-meta"><div class="room-code-box"><span>ROOM CODE</span><strong id="room-code">—</strong><button id="copy-code" aria-label="Copy room link">⧉</button></div><div class="players-line"><span class="avatar-stack" id="avatar-stack"></span><span id="player-count">1 player</span><span class="middot">·</span><span id="round-status">you’re up</span></div><button class="button-text" id="invite-button">Invite friends <span>↗</span></button></div>
+        <div class="game-grid">
+          <section class="word-panel panel"><div class="panel-heading"><div><span class="section-kicker">THE EVIDENCE</span><h3>Your 15 words</h3></div><span class="word-count" id="word-count">15 WORDS</span></div><p class="panel-hint">Drag words into your pitch <span class="desktop-hint">· click to add</span></p><div id="word-bank" class="word-bank" aria-label="Available words"></div><div class="word-panel-foot"><span>✳</span> Use as many or as few as you want.</div></section>
+          <section class="pitch-panel panel"><div class="pitch-top"><div><span class="section-kicker">YOUR MASTERPIECE</span><h3 id="pitch-type-title">Choose your genre</h3></div><span class="pitch-limit">UP TO 20 WORDS</span></div><div class="genre-switch" role="group" aria-label="Pitch type"><button class="genre active" data-genre="Excuse">Excuse</button><button class="genre" data-genre="Apology">Apology</button><button class="genre" data-genre="Movie pitch">Movie pitch</button></div><div class="pitch-paper"><div id="pitch-drop" class="pitch-drop" tabindex="0" aria-label="Your pitch. Drag words here or tap a word in the bank."><span class="drop-instruction"><span class="drop-icon">＋</span><span>Your story starts here.<br><small>Drop a word, or tap one to add it.</small></span></span></div></div><div class="pitch-footer"><span id="pitch-word-count">0 / 20 words</span><div class="pitch-actions"><button class="button-text clear-button" id="clear-pitch">Clear</button><button class="button-primary submit-button" id="submit-pitch" disabled><span>Lock it in</span><span class="button-arrow">↗</span></button></div></div></section>
+        </div>
+        <div class="bottom-note"><span>⏱</span> Clock’s ticking. Every word you use disappears from the evidence pile.</div>
+      </section>
+
+      <section id="reveal" class="reveal hidden"><div class="reveal-head"><div><div class="eyebrow"><span class="eyebrow-line"></span><span id="reveal-round-label">ROUND 01 · THE REVEAL</span></div><h2>And the crowd goes…</h2><p>Vote for the pitch that stole the show.</p></div><div class="reveal-room"><span>ROOM</span><strong id="reveal-room-code">—</strong></div></div><div id="submissions" class="submission-list"></div><div class="results-footer"><span id="vote-status">Pick your favorite. You can’t vote for yourself.</span><button class="button-primary" id="next-round" disabled><span>See the results</span><span class="button-arrow">↗</span></button></div><div id="results-banner" class="results-banner hidden"></div></section>
+    </main>
+    <footer class="site-footer"><span>RANSOM NOTE PITCH <span class="footer-dot">✳</span> A GAME OF QUESTIONABLE TASTE</span><button id="footer-rules">HOW TO PLAY ↗</button></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="how-dialog"><button class="dialog-close" id="close-dialog" aria-label="Close">×</button><span class="section-kicker">THE VERY SHORT VERSION</span><h2>Make a scene.<br>Use the evidence.</h2><ol><li><b>Gather your people.</b> Make a room and send the code to your friends.</li><li><b>Raid the word bank.</b> Everyone gets the exact same 15 words. Drag or tap them into your pitch.</li><li><b>Beat the clock.</b> You have 45 seconds to make an excuse, apology, or movie pitch.</li><li><b>Pick a winner.</b> Read everyone’s masterpiece and vote for the funniest.</li></ol><p class="dialog-foot">Capitalization and punctuation are yours. The words are not.</p></dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

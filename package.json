@@ -1,0 +1,12 @@
+{
+  "name": "ransom-note-pitch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A multiplayer party game built for Render",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
